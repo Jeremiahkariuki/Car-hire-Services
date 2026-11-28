@@ -3,84 +3,52 @@
 
 {% block extrastyle %}
 {{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
 {% endblock %}
 
 {% block extrahead %}
 {{ block.super }}
-<link rel="icon" type="image/svg+xml" href="{% static 'images/favicons/favicon.svg' %}">
 <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicons/favicon-32x32.png' %}">
 <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicons/favicon-16x16.png' %}">
-<link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicons/apple-touch-icon.png' %}">
 <link rel="shortcut icon" href="{% static 'images/favicons/favicon.ico' %}">
 {% endblock %}
 
 {% block branding %}
-<div id="site-name" class="rk-brand-wrap">
-    <a href="{% url 'admin:index' %}" class="rk-brand-link">
-        <img src="{% static 'images/ridekari_logo_dark.png' %}" alt="RideKari" class="rk-brand-logo">
-        <div class="rk-brand-info">
-            <span class="rk-brand-name">RideKari</span>
-            <span class="rk-brand-sub"><span class="rk-live-dot"></span>Admin</span>
-        </div>
-    </a>
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="rk-brand-link">
+    <span class="rk-brand-icon">🚗</span>
+    <span class="rk-brand-text">Ride<span class="rk-brand-kari">Kari</span></span>
+    <span class="rk-brand-pill">Admin</span>
+  </a>
 </div>
 {% endblock %}
 
 {% block userlinks %}
-<div class="rk-header-right">
-    <a href="/" target="_blank" class="rk-portal-btn">
-        🌐 Live Site ↗
-    </a>
-    <span class="rk-hdivider"></span>
-    {{ block.super }}
+<div class="rk-nav-actions">
+  {{ block.super }}
 </div>
 {% endblock %}
 
 {% block footer %}
 {{ block.super }}
-<div class="rk-sidebar-overlay" id="rk-overlay"></div>
+<div class="rk-mob-overlay" id="rk-mob-overlay"></div>
 <script>
-(function() {
-  'use strict';
-  function isMobile() { return window.innerWidth <= 1024; }
-
-  var overlay = document.getElementById('rk-overlay');
+(function(){
+  var overlay = document.getElementById('rk-mob-overlay');
   var sidebar = document.getElementById('nav-sidebar');
   var toggleBtn = document.getElementById('toggle-nav-sidebar');
-
-  if (!sidebar || !toggleBtn) return;
-
-  function openSidebar() {
-    sidebar.classList.add('rk-open');
-    overlay.classList.add('active');
-    toggleBtn.setAttribute('aria-expanded', 'true');
-  }
-  function closeSidebar() {
-    sidebar.classList.remove('rk-open');
-    overlay.classList.remove('active');
-    toggleBtn.setAttribute('aria-expanded', 'false');
-  }
-
-  if (isMobile()) {
-    var newBtn = toggleBtn.cloneNode(true);
-    toggleBtn.parentNode.replaceChild(newBtn, toggleBtn);
-    toggleBtn = newBtn;
-
-    toggleBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      if (sidebar.classList.contains('rk-open')) { closeSidebar(); } else { openSidebar(); }
-    });
-
-    overlay.addEventListener('click', closeSidebar);
-
-    sidebar.querySelectorAll('a').forEach(function(a) {
-      a.addEventListener('click', function() { if (isMobile()) closeSidebar(); });
-    });
-  }
-
-  window.addEventListener('resize', function() {
-    if (!isMobile()) { closeSidebar(); sidebar.style.left = ''; }
+  if(!sidebar || !toggleBtn) return;
+  function open(){ sidebar.classList.add('rk-sb-open'); if(overlay) overlay.classList.add('rk-mob-active'); }
+  function close(){ sidebar.classList.remove('rk-sb-open'); if(overlay) overlay.classList.remove('rk-mob-active'); }
+  toggleBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    sidebar.classList.contains('rk-sb-open') ? close() : open();
+  });
+  if(overlay) overlay.addEventListener('click', close);
+  sidebar.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ if(window.innerWidth<=1024) close(); });
   });
 })();
 </script>
