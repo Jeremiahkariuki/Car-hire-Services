@@ -168,7 +168,9 @@ class CarAdmin(admin.ModelAdmin):
     def thumbnail(self, obj):
         url = obj.photo_url
         return format_html(
-            '<img src="{}" style="width: 60px; height: 40px; object-fit: cover; border-radius: 4px;" />',
+            '<div style="width: 54px; height: 38px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 2px 8px rgba(0,0,0,0.3); background: #0b1120; display: flex; align-items: center; justify-content: center;">'
+            '  <img src="{}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />'
+            '</div>',
             url
         )
     thumbnail.short_description = "Vehicle"
@@ -180,10 +182,10 @@ class CarAdmin(admin.ModelAdmin):
     def service_status_badge(self, obj):
         if obj.overdue_maintenance:
             return format_html(
-                '<span style="background-color: #ef4444; color: white; padding: 3px 8px; border-radius: 12px; font-weight: 600; font-size: 11px;">⚠️ Service Due</span>'
+                '<span class="rk-status-badge" style="background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px;">⚠️ Service Due</span>'
             )
         return format_html(
-            '<span style="background-color: #10b981; color: white; padding: 3px 8px; border-radius: 12px; font-weight: 600; font-size: 11px;">✓ Good</span>'
+            '<span class="rk-status-badge" style="background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px;">✓ Fleet Ready</span>'
         )
     service_status_badge.short_description = "Health"
 
@@ -225,8 +227,11 @@ class BookingAdmin(admin.ModelAdmin):
 
     def registered_account(self, obj):
         if obj.user:
-            return format_html('<span style="color: #2563eb; font-weight: 600;">@{}</span>', obj.user.username)
-        return format_html('<span style="color: #9ca3af;">Guest</span>')
+            return format_html(
+                '<span style="background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); padding: 3px 9px; border-radius: 12px; font-weight: 700; font-size: 11px;">@{}</span>',
+                obj.user.username
+            )
+        return format_html('<span style="color: #64748b; font-size: 11px; font-weight: 600;">Guest</span>')
     registered_account.short_description = "Account"
 
     def car_info(self, obj):
@@ -238,18 +243,19 @@ class BookingAdmin(admin.ModelAdmin):
     total_amount_formatted.short_description = "Total"
 
     def status_badge(self, obj):
-        colors = {
-            'PENDING': '#f59e0b',
-            'CONFIRMED': '#10b981',
-            'ACTIVE': '#3b82f6',
-            'COMPLETED': '#6b7280',
-            'CANCELLED': '#ef4444',
+        badge_styles = {
+            'PENDING': ('rgba(245, 158, 11, 0.18)', '#fcd34d', 'rgba(245, 158, 11, 0.4)', '⏳ Pending'),
+            'CONFIRMED': ('rgba(16, 185, 129, 0.18)', '#6ee7b7', 'rgba(16, 185, 129, 0.4)', '✓ Confirmed'),
+            'ACTIVE': ('rgba(59, 130, 246, 0.18)', '#93c5fd', 'rgba(59, 130, 246, 0.4)', '● Active Trip'),
+            'COMPLETED': ('rgba(148, 163, 184, 0.18)', '#cbd5e1', 'rgba(148, 163, 184, 0.35)', '✓ Completed'),
+            'CANCELLED': ('rgba(239, 68, 68, 0.18)', '#fca5a5', 'rgba(239, 68, 68, 0.4)', '✕ Cancelled'),
         }
-        color = colors.get(obj.status, '#6b7280')
+        bg, text_c, border_c, label = badge_styles.get(
+            obj.status, ('rgba(148, 163, 184, 0.18)', '#cbd5e1', 'rgba(148, 163, 184, 0.35)', obj.get_status_display())
+        )
         return format_html(
-            '<span style="background-color: {}; color: white; padding: 3px 8px; border-radius: 12px; font-weight: 600; font-size: 11px;">{}</span>',
-            color,
-            obj.get_status_display()
+            '<span class="rk-status-badge" style="background: {}; color: {}; border: 1px solid {}; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px;">{}</span>',
+            bg, text_c, border_c, label
         )
     status_badge.short_description = "Status"
 
@@ -257,10 +263,10 @@ class BookingAdmin(admin.ModelAdmin):
         check_out = obj.inspections.filter(inspection_type='CHECK_OUT').exists()
         check_in = obj.inspections.filter(inspection_type='CHECK_IN').exists()
         if check_in:
-            return format_html('<span style="color: #059669; font-weight: 600;">✓ In & Out Done</span>')
+            return format_html('<span style="color: #34d399; font-weight: 700; font-size: 11px;">✓ Complete (In &amp; Out)</span>')
         elif check_out:
-            return format_html('<span style="color: #d97706; font-weight: 600;">Out Done (Awaiting In)</span>')
-        return format_html('<span style="color: #9ca3af;">Pending Inspection</span>')
+            return format_html('<span style="color: #fbbf24; font-weight: 700; font-size: 11px;">⏳ Awaiting Check-In</span>')
+        return format_html('<span style="color: #64748b; font-size: 11px;">Pending</span>')
     inspection_summary.short_description = "Inspections"
 
     def row_actions(self, obj):
@@ -295,8 +301,12 @@ class VehicleInspectionAdmin(admin.ModelAdmin):
 
     def inspection_type_badge(self, obj):
         if obj.inspection_type == 'CHECK_OUT':
-            return format_html('<span style="background-color: #3b82f6; color: white; padding: 2px 7px; border-radius: 8px; font-size: 11px; font-weight: 600;">Check-Out (Pick-Up)</span>')
-        return format_html('<span style="background-color: #10b981; color: white; padding: 2px 7px; border-radius: 8px; font-size: 11px; font-weight: 600;">Check-In (Return)</span>')
+            return format_html(
+                '<span class="rk-status-badge" style="background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px;">📤 Check-Out (Pick-Up)</span>'
+            )
+        return format_html(
+            '<span class="rk-status-badge" style="background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px;">📥 Check-In (Return)</span>'
+        )
     inspection_type_badge.short_description = "Type"
 
     def odometer_formatted(self, obj):
@@ -325,24 +335,29 @@ class MaintenanceRecordAdmin(admin.ModelAdmin):
     cost_formatted.short_description = "Cost"
 
     def status_badge(self, obj):
-        colors = {
-            'SCHEDULED': '#f59e0b',
-            'IN_PROGRESS': '#3b82f6',
-            'COMPLETED': '#10b981',
-            'CANCELLED': '#ef4444',
+        badge_styles = {
+            'SCHEDULED': ('rgba(245, 158, 11, 0.18)', '#fcd34d', 'rgba(245, 158, 11, 0.4)', '⏳ Scheduled'),
+            'IN_PROGRESS': ('rgba(59, 130, 246, 0.18)', '#93c5fd', 'rgba(59, 130, 246, 0.4)', '⚙️ In Progress'),
+            'COMPLETED': ('rgba(16, 185, 129, 0.18)', '#6ee7b7', 'rgba(16, 185, 129, 0.4)', '✓ Completed'),
+            'CANCELLED': ('rgba(239, 68, 68, 0.18)', '#fca5a5', 'rgba(239, 68, 68, 0.4)', '✕ Cancelled'),
         }
-        color = colors.get(obj.status, '#6b7280')
+        bg, text_c, border_c, label = badge_styles.get(
+            obj.status, ('rgba(148, 163, 184, 0.18)', '#cbd5e1', 'rgba(148, 163, 184, 0.35)', obj.get_status_display())
+        )
         return format_html(
-            '<span style="background-color: {}; color: white; padding: 2px 7px; border-radius: 8px; font-weight: 600; font-size: 11px;">{}</span>',
-            color,
-            obj.get_status_display()
+            '<span class="rk-status-badge" style="background: {}; color: {}; border: 1px solid {}; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px;">{}</span>',
+            bg, text_c, border_c, label
         )
     status_badge.short_description = "Status"
 
     def overdue_indicator(self, obj):
         if obj.is_overdue:
-            return format_html('<span style="color: #ef4444; font-weight: 700;">⚠️ Overdue</span>')
-        return format_html('<span style="color: #10b981;">✓ On Schedule</span>')
+            return format_html(
+                '<span class="rk-status-badge" style="background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px;">⚠️ Overdue</span>'
+            )
+        return format_html(
+            '<span class="rk-status-badge" style="background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px;">✓ On Schedule</span>'
+        )
     overdue_indicator.short_description = "Schedule"
 
 
@@ -352,6 +367,7 @@ class MaintenanceRecordAdmin(admin.ModelAdmin):
 original_admin_index = admin.site.index
 
 def custom_admin_index(request, extra_context=None):
+    from decimal import Decimal
     extra = extra_context or {}
     total_cars = Car.objects.count()
     available_cars = Car.objects.filter(is_active=True).count()
@@ -360,8 +376,16 @@ def custom_admin_index(request, extra_context=None):
     total_inspections = VehicleInspection.objects.count()
     maintenance_records = MaintenanceRecord.objects.all()
     overdue_maintenance = sum(1 for m in maintenance_records if m.is_overdue)
-    recent_bookings = Booking.objects.select_related('car', 'pickup_location').order_by('-created_at')[:6]
+    recent_bookings = Booking.objects.select_related('car', 'pickup_location').order_by('-created_at')[:5]
     recent_cars = Car.objects.select_related('category').order_by('-created_at')[:4]
+
+    total_revenue = sum(
+        (b.total_amount for b in Booking.objects.filter(status__in=['CONFIRMED', 'ACTIVE', 'COMPLETED'])),
+        Decimal('0.00')
+    )
+    total_categories = Category.objects.count()
+    total_locations = Location.objects.filter(is_active=True).count()
+    total_users = User.objects.count()
 
     extra.update({
         'total_cars': total_cars,
@@ -372,6 +396,10 @@ def custom_admin_index(request, extra_context=None):
         'overdue_maintenance': overdue_maintenance,
         'recent_bookings': recent_bookings,
         'recent_cars': recent_cars,
+        'total_revenue': total_revenue,
+        'total_categories': total_categories,
+        'total_locations': total_locations,
+        'total_users': total_users,
     })
     return original_admin_index(request, extra_context=extra)
 

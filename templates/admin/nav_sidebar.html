@@ -2,47 +2,66 @@
 <button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}" title="Collapse / Expand Sidebar"></button>
 <nav class="sticky" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
   
-  <!-- Sidebar Search -->
+  <!-- Sidebar Header Profile / Brand Chip -->
+  <div class="rk-sidebar-brand-box">
+    <div class="rk-sidebar-brand-glow"></div>
+    <div class="rk-sidebar-brand-inner">
+      <div class="rk-sb-logo-circle">
+        <span>🚗</span>
+      </div>
+      <div>
+        <div class="rk-sb-title">RideKari Admin</div>
+        <div class="rk-sb-status"><span class="rk-pulse-dot"></span> Active Portal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Real-Time Filter -->
   <div class="rk-sidebar-search-box">
     <div class="rk-search-input-wrapper">
       <svg class="rk-search-icon" viewBox="0 0 20 20" fill="currentColor">
         <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
       </svg>
       <input type="search" id="nav-filter"
-             placeholder="Search navigation…"
+             placeholder="Quick filter menu…"
              aria-label="{% translate 'Filter navigation items' %}"
              autocomplete="off">
     </div>
   </div>
 
-  <!-- Custom Structured Sidebar Menu -->
+  <!-- Structured Menu -->
   <div class="rk-sidebar-menu">
 
-    <!-- Dashboard Main Link -->
+    <!-- Dashboard -->
     <div class="rk-nav-section">
       <div class="rk-nav-group-items">
-        <a href="{% url 'admin:index' %}" class="rk-nav-link {% if request.path == '/admin/' %}active{% endif %}">
-          <span class="rk-nav-icon">📊</span>
-          <span class="rk-nav-text">Dashboard</span>
-        </a>
+        <div class="rk-nav-item-row {% if request.path == '/admin/' %}active{% endif %}">
+          <a href="{% url 'admin:index' %}" class="rk-nav-link">
+            <span class="rk-nav-icon rk-nav-icon-dash">📊</span>
+            <span class="rk-nav-text">Dashboard</span>
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- Fleet Section -->
+    <!-- Fleet Management -->
     <div class="rk-nav-section" data-section="fleet">
-      <div class="rk-nav-heading">Fleet Management</div>
+      <div class="rk-nav-heading">
+        <span class="rk-heading-tag rk-tag-blue"></span>
+        <span>Fleet Inventory</span>
+      </div>
       <div class="rk-nav-group-items">
         <div class="rk-nav-item-row {% if '/admin/rentals/car/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:rentals_car_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">🚗</span>
-            <span class="rk-nav-text">Vehicles & Fleet</span>
+            <span class="rk-nav-icon rk-nav-icon-fleet">🚗</span>
+            <span class="rk-nav-text">Vehicles &amp; Fleet</span>
           </a>
           <a href="{% url 'admin:rentals_car_add' %}" class="rk-nav-add-btn" title="Add New Car">+</a>
         </div>
 
         <div class="rk-nav-item-row {% if '/admin/rentals/category/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:rentals_category_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">🏷️</span>
+            <span class="rk-nav-icon rk-nav-icon-cat">🏷️</span>
             <span class="rk-nav-text">Categories</span>
           </a>
           <a href="{% url 'admin:rentals_category_add' %}" class="rk-nav-add-btn" title="Add Category">+</a>
@@ -50,21 +69,24 @@
 
         <div class="rk-nav-item-row {% if '/admin/rentals/location/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:rentals_location_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">📍</span>
-            <span class="rk-nav-text">Locations & Hubs</span>
+            <span class="rk-nav-icon rk-nav-icon-loc">📍</span>
+            <span class="rk-nav-text">Locations &amp; Hubs</span>
           </a>
           <a href="{% url 'admin:rentals_location_add' %}" class="rk-nav-add-btn" title="Add Location">+</a>
         </div>
       </div>
     </div>
 
-    <!-- Operations Section -->
+    <!-- Operations & Trips -->
     <div class="rk-nav-section" data-section="operations">
-      <div class="rk-nav-heading">Operations & Trips</div>
+      <div class="rk-nav-heading">
+        <span class="rk-heading-tag rk-tag-purple"></span>
+        <span>Operations &amp; Trips</span>
+      </div>
       <div class="rk-nav-group-items">
         <div class="rk-nav-item-row {% if '/admin/rentals/booking/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:rentals_booking_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">📅</span>
+            <span class="rk-nav-icon rk-nav-icon-res">📅</span>
             <span class="rk-nav-text">Reservations</span>
           </a>
           <a href="{% url 'admin:rentals_booking_add' %}" class="rk-nav-add-btn" title="Create Reservation">+</a>
@@ -72,7 +94,7 @@
 
         <div class="rk-nav-item-row {% if '/admin/rentals/vehicleinspection/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:rentals_vehicleinspection_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">🔍</span>
+            <span class="rk-nav-icon rk-nav-icon-insp">🔍</span>
             <span class="rk-nav-text">Condition Reports</span>
           </a>
           <a href="{% url 'admin:rentals_vehicleinspection_add' %}" class="rk-nav-add-btn" title="Log Inspection">+</a>
@@ -80,7 +102,7 @@
 
         <div class="rk-nav-item-row {% if '/admin/rentals/maintenancerecord/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:rentals_maintenancerecord_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">⚙️</span>
+            <span class="rk-nav-icon rk-nav-icon-maint">⚙️</span>
             <span class="rk-nav-text">Maintenance Records</span>
           </a>
           <a href="{% url 'admin:rentals_maintenancerecord_add' %}" class="rk-nav-add-btn" title="Schedule Service">+</a>
@@ -88,21 +110,24 @@
       </div>
     </div>
 
-    <!-- Accounts Section -->
+    <!-- Accounts & Staff -->
     <div class="rk-nav-section" data-section="accounts">
-      <div class="rk-nav-heading">Accounts & Security</div>
+      <div class="rk-nav-heading">
+        <span class="rk-heading-tag rk-tag-emerald"></span>
+        <span>Access &amp; Security</span>
+      </div>
       <div class="rk-nav-group-items">
         <div class="rk-nav-item-row {% if '/admin/auth/user/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:auth_user_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">👤</span>
-            <span class="rk-nav-text">Users & Staff</span>
+            <span class="rk-nav-icon rk-nav-icon-user">👤</span>
+            <span class="rk-nav-text">Users &amp; Staff</span>
           </a>
           <a href="{% url 'admin:auth_user_add' %}" class="rk-nav-add-btn" title="Add User">+</a>
         </div>
 
         <div class="rk-nav-item-row {% if '/admin/auth/group/' in request.path %}active{% endif %}">
           <a href="{% url 'admin:auth_group_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">🛡️</span>
+            <span class="rk-nav-icon rk-nav-icon-group">🛡️</span>
             <span class="rk-nav-text">Permission Groups</span>
           </a>
           <a href="{% url 'admin:auth_group_add' %}" class="rk-nav-add-btn" title="Add Group">+</a>
@@ -110,25 +135,40 @@
       </div>
     </div>
 
-    <!-- Quick Shortcuts -->
+    <!-- Live Portals -->
     <div class="rk-nav-section">
-      <div class="rk-nav-heading">Live Portal</div>
+      <div class="rk-nav-heading">
+        <span class="rk-heading-tag rk-tag-cyan"></span>
+        <span>Quick Portals</span>
+      </div>
       <div class="rk-nav-group-items">
         <div class="rk-nav-item-row">
           <a href="/" target="_blank" class="rk-nav-link">
-            <span class="rk-nav-icon">🌐</span>
+            <span class="rk-nav-icon rk-nav-icon-web">🌐</span>
             <span class="rk-nav-text">Customer Website ↗</span>
           </a>
         </div>
         <div class="rk-nav-item-row">
+          <a href="{% url 'client_portal' %}" target="_blank" class="rk-nav-link">
+            <span class="rk-nav-icon rk-nav-icon-portal">💼</span>
+            <span class="rk-nav-text">Client Portal ↗</span>
+          </a>
+        </div>
+        <div class="rk-nav-item-row">
           <a href="{% url 'admin:password_change' %}" class="rk-nav-link">
-            <span class="rk-nav-icon">🔑</span>
+            <span class="rk-nav-icon rk-nav-icon-key">🔑</span>
             <span class="rk-nav-text">Change Password</span>
           </a>
         </div>
       </div>
     </div>
 
+  </div>
+
+  <!-- Bottom Engine Badge -->
+  <div class="rk-sidebar-footer">
+    <div class="rk-sb-engine-tag">⚡ RideKari Engine v2.0</div>
+    <div class="rk-sb-copy">&copy; 2026 Fleet Operations</div>
   </div>
 </nav>
 
@@ -154,7 +194,6 @@
 
       sections.forEach(function(section) {
         var visibleRows = section.querySelectorAll('.rk-nav-item-row[style*="display: flex"], .rk-nav-item-row:not([style*="display: none"])');
-        // If searching and no visible rows in this section, hide section heading
         if (query && visibleRows.length === 0) {
           section.style.display = 'none';
         } else {
