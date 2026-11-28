@@ -5,7 +5,7 @@
     <div class="rk-search-inner">
       <span class="rk-search-mag">🔍</span>
       <input type="text" size="40" name="{{ search_var }}" value="{{ cl.query }}"
-             id="searchbar" placeholder="Search by brand, model, license plate..."
+             id="searchbar" placeholder="Search {{ cl.opts.verbose_name_plural }}..."
              {% if cl.search_help_text %} aria-describedby="searchbar_helptext"{% endif %}>
       <button type="submit" class="rk-search-btn">Search</button>
       {% if cl.query %}

@@ -7,45 +7,30 @@
 {% block content %}
 <div class="rk-dashboard-container">
 
-    <!-- 1. Executive Aurora Hero Banner -->
-    <div class="rk-hero-banner">
-        <div class="rk-hero-content">
-            <div class="rk-hero-badge-row">
-                <span class="rk-aurora-badge">
-                    <span class="rk-pulse-glow-dot"></span> FLEET COMMAND CENTER
-                </span>
-                <span class="rk-status-pill">
-                    ⚡ SYSTEM ONLINE &bull; PORT 8004
-                </span>
+    <!-- 1. Compact Command Header -->
+    <div class="rk-dash-header">
+        <div class="rk-dash-header-left">
+            <div class="rk-dash-eyebrow">
+                <span class="rk-dash-dot"></span>
+                Fleet Command Center
             </div>
-            <h1 class="rk-hero-headline">
-                RideKari Operations &amp; Fleet Management
-            </h1>
-            <p class="rk-hero-subtext">
-                Real-time fleet monitoring, vehicle reservations, digital condition reports, and depot operations.
-            </p>
+            <h1 class="rk-dash-title">Operations Dashboard</h1>
         </div>
-
-        <div class="rk-hero-actions">
+        <div class="rk-dash-quick-actions">
             <a href="{% url 'admin:rentals_car_add' %}" class="rk-action-btn rk-btn-blue">
-                <span class="rk-btn-icon">🚗</span>
-                <span>+ Add Vehicle</span>
+                🚗 Add Vehicle
             </a>
             <a href="{% url 'admin:rentals_booking_add' %}" class="rk-action-btn rk-btn-purple">
-                <span class="rk-btn-icon">📅</span>
-                <span>+ New Booking</span>
+                📅 New Booking
             </a>
             <a href="{% url 'admin:rentals_vehicleinspection_changelist' %}" class="rk-action-btn rk-btn-teal">
-                <span class="rk-btn-icon">🔍</span>
-                <span>Inspection Audit</span>
+                🔍 Inspections
             </a>
             <a href="{% url 'admin:rentals_maintenancerecord_changelist' %}" class="rk-action-btn rk-btn-rose">
-                <span class="rk-btn-icon">⚙️</span>
-                <span>Maintenance</span>
+                ⚙️ Maintenance
             </a>
             <a href="/" target="_blank" class="rk-action-btn rk-btn-glass">
-                <span class="rk-btn-icon">🌐</span>
-                <span>Customer Site ↗</span>
+                🌐 Live Site ↗
             </a>
         </div>
     </div>

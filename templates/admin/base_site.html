@@ -16,33 +16,29 @@
 {% endblock %}
 
 {% block branding %}
-<div id="site-name" class="rk-header-brand">
+<div id="site-name" class="rk-brand-wrap">
     <a href="{% url 'admin:index' %}" class="rk-brand-link">
-        <div class="rk-brand-logo-wrap">
-            <img src="{% static 'images/ridekari_logo_dark.png' %}" alt="RideKari" class="rk-brand-logo">
-        </div>
-        <div class="rk-brand-meta">
-            <span class="rk-brand-badge">FLEET ENGINE</span>
-            <span class="rk-brand-status"><span class="rk-pulse-dot"></span> LIVE</span>
+        <img src="{% static 'images/ridekari_logo_dark.png' %}" alt="RideKari" class="rk-brand-logo">
+        <div class="rk-brand-info">
+            <span class="rk-brand-name">RideKari</span>
+            <span class="rk-brand-sub"><span class="rk-live-dot"></span>Admin</span>
         </div>
     </a>
 </div>
 {% endblock %}
 
 {% block userlinks %}
-<div class="rk-header-actions">
-    <a href="/" target="_blank" class="rk-header-btn rk-header-btn-live">
-        <span class="rk-live-icon">🌐</span>
-        <span>Customer Portal ↗</span>
+<div class="rk-header-right">
+    <a href="/" target="_blank" class="rk-portal-btn">
+        🌐 Live Site ↗
     </a>
-    <span class="rk-header-divider"></span>
+    <span class="rk-hdivider"></span>
     {{ block.super }}
 </div>
 {% endblock %}
 
 {% block footer %}
 {{ block.super }}
-<!-- Mobile sidebar overlay -->
 <div class="rk-sidebar-overlay" id="rk-overlay"></div>
 <script>
 (function() {
@@ -66,38 +62,25 @@
     toggleBtn.setAttribute('aria-expanded', 'false');
   }
 
-  // On mobile, intercept Django's toggle and use ours instead
   if (isMobile()) {
-    // Remove Django's default toggle listener by cloning
     var newBtn = toggleBtn.cloneNode(true);
     toggleBtn.parentNode.replaceChild(newBtn, toggleBtn);
     toggleBtn = newBtn;
 
     toggleBtn.addEventListener('click', function(e) {
       e.stopPropagation();
-      if (sidebar.classList.contains('rk-open')) {
-        closeSidebar();
-      } else {
-        openSidebar();
-      }
+      if (sidebar.classList.contains('rk-open')) { closeSidebar(); } else { openSidebar(); }
     });
 
     overlay.addEventListener('click', closeSidebar);
 
-    // Close sidebar on nav link click (SPA-like feel)
     sidebar.querySelectorAll('a').forEach(function(a) {
-      a.addEventListener('click', function() {
-        if (isMobile()) closeSidebar();
-      });
+      a.addEventListener('click', function() { if (isMobile()) closeSidebar(); });
     });
   }
 
-  // Handle resize
   window.addEventListener('resize', function() {
-    if (!isMobile()) {
-      closeSidebar();
-      sidebar.style.left = '';
-    }
+    if (!isMobile()) { closeSidebar(); sidebar.style.left = ''; }
   });
 })();
 </script>

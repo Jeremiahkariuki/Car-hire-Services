@@ -1,205 +1,133 @@
 {% load i18n static %}
-<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}" title="Collapse / Expand Sidebar"></button>
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}"></button>
 <nav class="sticky" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
-  
-  <!-- Sidebar Header Profile / Brand Chip -->
-  <div class="rk-sidebar-brand-box">
-    <div class="rk-sidebar-brand-glow"></div>
-    <div class="rk-sidebar-brand-inner">
-      <div class="rk-sb-logo-circle">
-        <span>🚗</span>
-      </div>
-      <div>
-        <div class="rk-sb-title">RideKari Admin</div>
-        <div class="rk-sb-status"><span class="rk-pulse-dot"></span> Active Portal</div>
-      </div>
-    </div>
+
+  <!-- Filter -->
+  <div class="rk-sb-search">
+    <span class="rk-sb-search-icon">⌕</span>
+    <input type="search" id="nav-filter"
+           placeholder="Search menu…"
+           aria-label="{% translate 'Filter navigation items' %}"
+           autocomplete="off">
   </div>
 
-  <!-- Sidebar Real-Time Filter -->
-  <div class="rk-sidebar-search-box">
-    <div class="rk-search-input-wrapper">
-      <svg class="rk-search-icon" viewBox="0 0 20 20" fill="currentColor">
-        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
-      </svg>
-      <input type="search" id="nav-filter"
-             placeholder="Quick filter menu…"
-             aria-label="{% translate 'Filter navigation items' %}"
-             autocomplete="off">
-    </div>
-  </div>
-
-  <!-- Structured Menu -->
-  <div class="rk-sidebar-menu">
+  <!-- Menu -->
+  <div class="rk-sb-menu">
 
     <!-- Dashboard -->
-    <div class="rk-nav-section">
-      <div class="rk-nav-group-items">
-        <div class="rk-nav-item-row {% if request.path == '/admin/' %}active{% endif %}">
-          <a href="{% url 'admin:index' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-dash">📊</span>
-            <span class="rk-nav-text">Dashboard</span>
-          </a>
-        </div>
-      </div>
+    <a href="{% url 'admin:index' %}" class="rk-sb-item {% if request.path == '/admin/' %}rk-sb-active{% endif %}">
+      <span class="rk-sb-icon rk-sbi-blue">📊</span>
+      <span class="rk-sb-label">Dashboard</span>
+    </a>
+
+    <!-- Fleet Inventory -->
+    <div class="rk-sb-group-label">Fleet Inventory</div>
+
+    <div class="rk-sb-row {% if '/admin/rentals/car/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:rentals_car_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-indigo">🚗</span>
+        <span class="rk-sb-label">Vehicles &amp; Fleet</span>
+      </a>
+      <a href="{% url 'admin:rentals_car_add' %}" class="rk-sb-add" title="Add Vehicle">+</a>
     </div>
 
-    <!-- Fleet Management -->
-    <div class="rk-nav-section" data-section="fleet">
-      <div class="rk-nav-heading">
-        <span class="rk-heading-tag rk-tag-blue"></span>
-        <span>Fleet Inventory</span>
-      </div>
-      <div class="rk-nav-group-items">
-        <div class="rk-nav-item-row {% if '/admin/rentals/car/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:rentals_car_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-fleet">🚗</span>
-            <span class="rk-nav-text">Vehicles &amp; Fleet</span>
-          </a>
-          <a href="{% url 'admin:rentals_car_add' %}" class="rk-nav-add-btn" title="Add New Car">+</a>
-        </div>
-
-        <div class="rk-nav-item-row {% if '/admin/rentals/category/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:rentals_category_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-cat">🏷️</span>
-            <span class="rk-nav-text">Categories</span>
-          </a>
-          <a href="{% url 'admin:rentals_category_add' %}" class="rk-nav-add-btn" title="Add Category">+</a>
-        </div>
-
-        <div class="rk-nav-item-row {% if '/admin/rentals/location/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:rentals_location_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-loc">📍</span>
-            <span class="rk-nav-text">Locations &amp; Hubs</span>
-          </a>
-          <a href="{% url 'admin:rentals_location_add' %}" class="rk-nav-add-btn" title="Add Location">+</a>
-        </div>
-      </div>
+    <div class="rk-sb-row {% if '/admin/rentals/category/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:rentals_category_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-amber">🏷️</span>
+        <span class="rk-sb-label">Categories</span>
+      </a>
+      <a href="{% url 'admin:rentals_category_add' %}" class="rk-sb-add" title="Add Category">+</a>
     </div>
 
-    <!-- Operations & Trips -->
-    <div class="rk-nav-section" data-section="operations">
-      <div class="rk-nav-heading">
-        <span class="rk-heading-tag rk-tag-purple"></span>
-        <span>Operations &amp; Trips</span>
-      </div>
-      <div class="rk-nav-group-items">
-        <div class="rk-nav-item-row {% if '/admin/rentals/booking/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:rentals_booking_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-res">📅</span>
-            <span class="rk-nav-text">Reservations</span>
-          </a>
-          <a href="{% url 'admin:rentals_booking_add' %}" class="rk-nav-add-btn" title="Create Reservation">+</a>
-        </div>
-
-        <div class="rk-nav-item-row {% if '/admin/rentals/vehicleinspection/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:rentals_vehicleinspection_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-insp">🔍</span>
-            <span class="rk-nav-text">Condition Reports</span>
-          </a>
-          <a href="{% url 'admin:rentals_vehicleinspection_add' %}" class="rk-nav-add-btn" title="Log Inspection">+</a>
-        </div>
-
-        <div class="rk-nav-item-row {% if '/admin/rentals/maintenancerecord/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:rentals_maintenancerecord_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-maint">⚙️</span>
-            <span class="rk-nav-text">Maintenance Records</span>
-          </a>
-          <a href="{% url 'admin:rentals_maintenancerecord_add' %}" class="rk-nav-add-btn" title="Schedule Service">+</a>
-        </div>
-      </div>
+    <div class="rk-sb-row {% if '/admin/rentals/location/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:rentals_location_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-emerald">📍</span>
+        <span class="rk-sb-label">Locations &amp; Hubs</span>
+      </a>
+      <a href="{% url 'admin:rentals_location_add' %}" class="rk-sb-add" title="Add Location">+</a>
     </div>
 
-    <!-- Accounts & Staff -->
-    <div class="rk-nav-section" data-section="accounts">
-      <div class="rk-nav-heading">
-        <span class="rk-heading-tag rk-tag-emerald"></span>
-        <span>Access &amp; Security</span>
-      </div>
-      <div class="rk-nav-group-items">
-        <div class="rk-nav-item-row {% if '/admin/auth/user/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:auth_user_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-user">👤</span>
-            <span class="rk-nav-text">Users &amp; Staff</span>
-          </a>
-          <a href="{% url 'admin:auth_user_add' %}" class="rk-nav-add-btn" title="Add User">+</a>
-        </div>
+    <!-- Operations -->
+    <div class="rk-sb-group-label">Operations &amp; Trips</div>
 
-        <div class="rk-nav-item-row {% if '/admin/auth/group/' in request.path %}active{% endif %}">
-          <a href="{% url 'admin:auth_group_changelist' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-group">🛡️</span>
-            <span class="rk-nav-text">Permission Groups</span>
-          </a>
-          <a href="{% url 'admin:auth_group_add' %}" class="rk-nav-add-btn" title="Add Group">+</a>
-        </div>
-      </div>
+    <div class="rk-sb-row {% if '/admin/rentals/booking/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:rentals_booking_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-purple">📅</span>
+        <span class="rk-sb-label">Reservations</span>
+      </a>
+      <a href="{% url 'admin:rentals_booking_add' %}" class="rk-sb-add" title="New Booking">+</a>
     </div>
 
-    <!-- Live Portals -->
-    <div class="rk-nav-section">
-      <div class="rk-nav-heading">
-        <span class="rk-heading-tag rk-tag-cyan"></span>
-        <span>Quick Portals</span>
-      </div>
-      <div class="rk-nav-group-items">
-        <div class="rk-nav-item-row">
-          <a href="/" target="_blank" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-web">🌐</span>
-            <span class="rk-nav-text">Customer Website ↗</span>
-          </a>
-        </div>
-        <div class="rk-nav-item-row">
-          <a href="{% url 'client_portal' %}" target="_blank" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-portal">💼</span>
-            <span class="rk-nav-text">Client Portal ↗</span>
-          </a>
-        </div>
-        <div class="rk-nav-item-row">
-          <a href="{% url 'admin:password_change' %}" class="rk-nav-link">
-            <span class="rk-nav-icon rk-nav-icon-key">🔑</span>
-            <span class="rk-nav-text">Change Password</span>
-          </a>
-        </div>
-      </div>
+    <div class="rk-sb-row {% if '/admin/rentals/vehicleinspection/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:rentals_vehicleinspection_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-cyan">🔍</span>
+        <span class="rk-sb-label">Condition Reports</span>
+      </a>
+      <a href="{% url 'admin:rentals_vehicleinspection_add' %}" class="rk-sb-add" title="Log Inspection">+</a>
     </div>
 
-  </div>
+    <div class="rk-sb-row {% if '/admin/rentals/maintenancerecord/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:rentals_maintenancerecord_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-rose">⚙️</span>
+        <span class="rk-sb-label">Maintenance Records</span>
+      </a>
+      <a href="{% url 'admin:rentals_maintenancerecord_add' %}" class="rk-sb-add" title="Schedule Service">+</a>
+    </div>
 
-  <!-- Bottom Engine Badge -->
-  <div class="rk-sidebar-footer">
-    <div class="rk-sb-engine-tag">⚡ RideKari Engine v2.0</div>
-    <div class="rk-sb-copy">&copy; 2026 Fleet Operations</div>
+    <!-- Accounts -->
+    <div class="rk-sb-group-label">Access &amp; Security</div>
+
+    <div class="rk-sb-row {% if '/admin/auth/user/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:auth_user_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-violet">👤</span>
+        <span class="rk-sb-label">Users &amp; Staff</span>
+      </a>
+      <a href="{% url 'admin:auth_user_add' %}" class="rk-sb-add" title="Add User">+</a>
+    </div>
+
+    <div class="rk-sb-row {% if '/admin/auth/group/' in request.path %}rk-sb-active{% endif %}">
+      <a href="{% url 'admin:auth_group_changelist' %}" class="rk-sb-item rk-sb-item-row">
+        <span class="rk-sb-icon rk-sbi-pink">🛡️</span>
+        <span class="rk-sb-label">Permission Groups</span>
+      </a>
+      <a href="{% url 'admin:auth_group_add' %}" class="rk-sb-add" title="Add Group">+</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="rk-sb-group-label">Quick Portals</div>
+
+    <a href="/" target="_blank" class="rk-sb-item">
+      <span class="rk-sb-icon rk-sbi-teal">🌐</span>
+      <span class="rk-sb-label">Customer Site ↗</span>
+    </a>
+
+    <a href="{% url 'admin:password_change' %}" class="rk-sb-item">
+      <span class="rk-sb-icon rk-sbi-slate">🔑</span>
+      <span class="rk-sb-label">Change Password</span>
+    </a>
+
   </div>
 </nav>
 
 <script>
-  // Instant real-time sidebar filter
-  document.addEventListener('DOMContentLoaded', function() {
-    var searchInput = document.getElementById('nav-filter');
-    if (!searchInput) return;
-
-    searchInput.addEventListener('input', function() {
-      var query = this.value.toLowerCase().trim();
-      var rows = document.querySelectorAll('.rk-nav-item-row');
-      var sections = document.querySelectorAll('.rk-nav-section');
-
-      rows.forEach(function(row) {
-        var text = row.textContent.toLowerCase();
-        if (!query || text.indexOf(query) !== -1) {
-          row.style.display = 'flex';
-        } else {
-          row.style.display = 'none';
-        }
-      });
-
-      sections.forEach(function(section) {
-        var visibleRows = section.querySelectorAll('.rk-nav-item-row[style*="display: flex"], .rk-nav-item-row:not([style*="display: none"])');
-        if (query && visibleRows.length === 0) {
-          section.style.display = 'none';
-        } else {
-          section.style.display = 'block';
-        }
-      });
+document.addEventListener('DOMContentLoaded', function() {
+  var input = document.getElementById('nav-filter');
+  if (!input) return;
+  input.addEventListener('input', function() {
+    var q = this.value.toLowerCase().trim();
+    document.querySelectorAll('.rk-sb-item, .rk-sb-row').forEach(function(el) {
+      var txt = el.textContent.toLowerCase();
+      el.style.display = (!q || txt.includes(q)) ? '' : 'none';
+    });
+    document.querySelectorAll('.rk-sb-group-label').forEach(function(lbl) {
+      var next = lbl.nextElementSibling;
+      var visible = false;
+      while (next && !next.classList.contains('rk-sb-group-label')) {
+        if (!next.style.display || next.style.display !== 'none') visible = true;
+        next = next.nextElementSibling;
+      }
+      lbl.style.display = visible ? '' : 'none';
     });
   });
+});
 </script>
