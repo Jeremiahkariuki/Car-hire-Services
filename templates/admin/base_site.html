@@ -13,13 +13,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicons/favicon-32x32.png' %}">
 <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicons/favicon-16x16.png' %}">
 <link rel="shortcut icon" href="{% static 'images/favicons/favicon.ico' %}">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('rk-admin-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch(e) {}
+})();
+</script>
 {% endblock %}
 
 {% block branding %}
 <div id="site-name">
   <a href="{% url 'admin:index' %}" class="rk-brand-link">
-    <span class="rk-brand-icon">🚗</span>
-    <span class="rk-brand-text">Ride<span class="rk-brand-kari">Kari</span></span>
+    <div class="rk-brand-logo-wrap">
+      <img src="{% static 'images/ridekari_logo_dark.png' %}" alt="RideKari" class="rk-brand-logo rk-logo-dark">
+      <img src="{% static 'images/ridekari_logo_clean.png' %}" alt="RideKari" class="rk-brand-logo rk-logo-light">
+    </div>
     <span class="rk-brand-pill">Admin</span>
   </a>
 </div>
@@ -27,6 +37,10 @@
 
 {% block userlinks %}
 <div class="rk-nav-actions">
+  <button type="button" class="rk-theme-btn" id="rk-theme-toggle" title="Switch Light / Dark theme" aria-label="Toggle color theme">
+    <span id="rk-theme-icon">☀️</span>
+    <span id="rk-theme-label">Light</span>
+  </button>
   {{ block.super }}
 </div>
 {% endblock %}
@@ -36,6 +50,36 @@
 <div class="rk-mob-overlay" id="rk-mob-overlay"></div>
 <script>
 (function(){
+  // Theme toggle
+  var btn = document.getElementById('rk-theme-toggle');
+  var icon = document.getElementById('rk-theme-icon');
+  var lbl = document.getElementById('rk-theme-label');
+  var html = document.documentElement;
+  function applyTheme(t){
+    html.setAttribute('data-theme', t);
+    try { localStorage.setItem('rk-admin-theme', t); } catch(e) {}
+    if(icon && lbl){
+      if(t === 'dark'){
+        icon.textContent = '☀️';
+        lbl.textContent = 'Light';
+      } else {
+        icon.textContent = '🌙';
+        lbl.textContent = 'Dark';
+      }
+    }
+  }
+  var saved = 'dark';
+  try { saved = localStorage.getItem('rk-admin-theme') || 'dark'; } catch(e) {}
+  applyTheme(saved);
+  if(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var current = html.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // Mobile sidebar drawer
   var overlay = document.getElementById('rk-mob-overlay');
   var sidebar = document.getElementById('nav-sidebar');
   var toggleBtn = document.getElementById('toggle-nav-sidebar');

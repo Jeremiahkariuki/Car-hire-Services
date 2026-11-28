@@ -289,12 +289,12 @@ div.breadcrumbs a:hover {
 
 /* section labels */
 .rk-sb-group-label {
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1.1px;
-  color: #1a3050;
-  padding: 11px 7px 3px;
+  color: #64748b;
+  padding: 12px 9px 4px;
   user-select: none;
 }
 
@@ -1210,3 +1210,408 @@ button[data-toggle-theme],
   font-size: 11px !important;
   text-decoration: underline !important;
 }
+
+
+/* ================================================================
+   HEADER LOGO, THEME TOGGLE, CHANGE FORM & LIGHT THEME
+   ================================================================ */
+
+/* ---- Header Brand Logo (strictly height-capped for 48px bar) ---- */
+.rk-brand-logo-wrap {
+  height: 28px !important;
+  max-height: 28px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+.rk-brand-logo {
+  height: 26px !important;
+  max-height: 26px !important;
+  width: auto !important;
+  max-width: 145px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.rk-logo-light { display: none !important; }
+.rk-logo-dark  { display: block !important; }
+html[data-theme="light"] .rk-logo-dark  { display: none !important; }
+html[data-theme="light"] .rk-logo-light { display: block !important; }
+
+/* ---- Theme Toggle Button ---- */
+.rk-theme-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: rgba(59,130,246,0.12) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(59,130,246,0.28) !important;
+  border-radius: 7px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  line-height: 1.2 !important;
+  transition: all 0.15s !important;
+  white-space: nowrap !important;
+}
+
+.rk-theme-btn:hover {
+  background: rgba(59,130,246,0.24) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+/* ---- Sidebar Collapse Strip Polish ---- */
+#toggle-nav-sidebar {
+  background: #090f1e !important;
+  border: none !important;
+  border-right: 1px solid rgba(255,255,255,0.05) !important;
+  color: #64748b !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  transition: background 0.15s, color 0.15s !important;
+}
+
+#toggle-nav-sidebar:hover {
+  background: rgba(59,130,246,0.12) !important;
+  color: #93c5fd !important;
+}
+
+.rk-sb-search-icon {
+  color: #64748b !important;
+}
+
+/* ---- Modern SaaS Change Form / Add & Edit Modal Card ---- */
+.change-form #content {
+  padding: 20px 26px 40px !important;
+}
+
+.change-form #content-main {
+  max-width: 980px !important;
+}
+
+.rk-form-banner {
+  margin-bottom: 18px !important;
+}
+
+.rk-form-obj-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(59,130,246,0.14);
+  border: 1px solid rgba(59,130,246,0.28);
+  border-radius: 7px;
+  padding: 2px 10px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.rk-back-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 8px 14px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: rgba(255,255,255,0.06) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  text-decoration: none !important;
+  transition: all 0.15s !important;
+  white-space: nowrap !important;
+}
+
+.rk-back-btn:hover {
+  background: rgba(59,130,246,0.18) !important;
+  color: #fff !important;
+  border-color: rgba(59,130,246,0.35) !important;
+}
+
+.change-form fieldset.module {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(0,0,0,0.35) !important;
+}
+
+.change-form fieldset.module::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #14b8a6);
+}
+
+.change-form .form-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  gap: 8px 18px !important;
+  padding: 13px 0 !important;
+}
+
+.change-form .form-row > div {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 14px !important;
+  width: 100% !important;
+}
+
+.change-form .form-row label {
+  min-width: 175px !important;
+  width: 175px !important;
+  padding-top: 7px !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.change-form .form-row input[type=text],
+.change-form .form-row input[type=password],
+.change-form .form-row input[type=email],
+.change-form .form-row input[type=url],
+.change-form .form-row input[type=number],
+.change-form .form-row input[type=date],
+.change-form .form-row select,
+.change-form .form-row textarea,
+.change-form .form-row .related-widget-wrapper {
+  flex: 1 1 280px !important;
+  max-width: 520px !important;
+}
+
+.change-form .form-row .related-widget-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.change-form .form-row .related-widget-wrapper select {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.change-form .form-row p.help,
+.change-form .form-row div.help {
+  flex-basis: 100% !important;
+  padding-left: 193px !important;
+  margin-top: 2px !important;
+}
+
+@media (max-width: 768px) {
+  .change-form .form-row label { width: 100% !important; min-width: 0 !important; padding-top: 0 !important; }
+  .change-form .form-row p.help,
+  .change-form .form-row div.help { padding-left: 0 !important; }
+}
+
+.calendarbox, .clockbox {
+  background: #0f172a !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-radius: 12px !important;
+  color: #f8fafc !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5) !important;
+}
+.calendar td a:hover, .timelist a:hover {
+  background: #2563eb !important;
+  color: #fff !important;
+  border-radius: 4px !important;
+}
+
+/* ================================================================
+   LIGHT THEME OVERRIDES (html[data-theme="light"])
+   ================================================================ */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  --rk-bg: #f1f5f9;
+  --rk-panel: #ffffff;
+  --rk-card: #ffffff;
+  --rk-border: rgba(15,23,42,0.09);
+  --rk-text: #0f172a;
+  --rk-muted: #64748b;
+  --rk-dim: #334155;
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #header {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(15,23,42,0.09) !important;
+  box-shadow: 0 1px 12px rgba(15,23,42,0.06) !important;
+}
+
+html[data-theme="light"] .rk-brand-pill {
+  background: rgba(37,99,235,0.1);
+  color: #1d4ed8;
+  border-color: rgba(37,99,235,0.22);
+}
+
+html[data-theme="light"] .rk-theme-btn {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border-color: rgba(15,23,42,0.14) !important;
+}
+html[data-theme="light"] .rk-theme-btn:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #user-tools { color: #64748b !important; }
+html[data-theme="light"] #user-tools strong { color: #0f172a !important; }
+html[data-theme="light"] #user-tools a { color: #475569 !important; }
+html[data-theme="light"] #user-tools a:hover { color: #2563eb !important; }
+html[data-theme="light"] #user-tools form button {
+  background: rgba(239,68,68,0.1) !important;
+  color: #dc2626 !important;
+  border-color: rgba(239,68,68,0.25) !important;
+}
+html[data-theme="light"] #user-tools form button:hover {
+  background: #ef4444 !important;
+  color: #fff !important;
+}
+
+html[data-theme="light"] div.breadcrumbs {
+  background: #e2e8f0 !important;
+  border-bottom: 1px solid rgba(15,23,42,0.08) !important;
+  color: #475569 !important;
+}
+html[data-theme="light"] div.breadcrumbs a { color: #2563eb !important; }
+
+html[data-theme="light"] #nav-sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid rgba(15,23,42,0.08) !important;
+}
+html[data-theme="light"] #toggle-nav-sidebar {
+  background: #f8fafc !important;
+  border-right: 1px solid rgba(15,23,42,0.08) !important;
+  color: #64748b !important;
+}
+html[data-theme="light"] #nav-sidebar #nav-filter {
+  background: #f1f5f9 !important;
+  border-color: rgba(15,23,42,0.1) !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .rk-sb-group-label { color: #64748b !important; }
+html[data-theme="light"] .rk-sb-item { color: #334155 !important; }
+html[data-theme="light"] .rk-sb-item:hover,
+html[data-theme="light"] .rk-sb-row:hover { background: #f1f5f9 !important; color: #0f172a !important; }
+html[data-theme="light"] .rk-sb-active {
+  background: rgba(37,99,235,0.1) !important;
+  border-color: rgba(37,99,235,0.22) !important;
+}
+html[data-theme="light"] .rk-sb-active .rk-sb-item,
+html[data-theme="light"] .rk-sb-active > .rk-sb-item { color: #1d4ed8 !important; }
+
+/* Light dashboard + banners */
+html[data-theme="light"] .rk-dash-header,
+html[data-theme="light"] .rk-view-header {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%) !important;
+  border-color: rgba(37,99,235,0.16) !important;
+  box-shadow: 0 4px 20px rgba(15,23,42,0.06) !important;
+}
+html[data-theme="light"] .rk-dash-title,
+html[data-theme="light"] .rk-view-title,
+html[data-theme="light"] .rk-kpi-value,
+html[data-theme="light"] .rk-panel-title,
+html[data-theme="light"] .rk-item-name,
+html[data-theme="light"] .rk-fleet-mini-name,
+html[data-theme="light"] .rk-booking-car {
+  color: #0f172a !important;
+}
+html[data-theme="light"] .rk-kpi-card,
+html[data-theme="light"] .rk-panel,
+html[data-theme="light"] .rk-search-card,
+html[data-theme="light"] .rk-actions-card {
+  background: #ffffff !important;
+  border-color: rgba(15,23,42,0.08) !important;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.05) !important;
+}
+html[data-theme="light"] .rk-item-row,
+html[data-theme="light"] .rk-fleet-mini-card,
+html[data-theme="light"] .rk-booking-item {
+  background: #f8fafc !important;
+  border-color: rgba(15,23,42,0.07) !important;
+}
+html[data-theme="light"] .rk-action-btn {
+  background: #f8fafc !important;
+  border-color: rgba(15,23,42,0.12) !important;
+  color: #1e293b !important;
+}
+html[data-theme="light"] .rk-action-btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* Light changelist & forms */
+html[data-theme="light"] #result_list {
+  background: #ffffff !important;
+  border-color: rgba(15,23,42,0.08) !important;
+}
+html[data-theme="light"] #result_list thead th {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  border-bottom-color: rgba(15,23,42,0.08) !important;
+}
+html[data-theme="light"] #result_list tbody td,
+html[data-theme="light"] #result_list tbody th {
+  color: #0f172a !important;
+  border-bottom-color: rgba(15,23,42,0.05) !important;
+}
+html[data-theme="light"] #result_list tbody th a { color: #1d4ed8 !important; }
+html[data-theme="light"] #result_list tbody tr:nth-child(even) { background: #f8fafc !important; }
+html[data-theme="light"] #changelist-filter {
+  background: #ffffff !important;
+  border-color: rgba(15,23,42,0.08) !important;
+}
+html[data-theme="light"] #changelist-filter h2 { color: #0f172a !important; }
+
+html[data-theme="light"] fieldset,
+html[data-theme="light"] .submit-row,
+html[data-theme="light"] .inline-group {
+  background: #ffffff !important;
+  border-color: rgba(15,23,42,0.09) !important;
+  box-shadow: 0 4px 18px rgba(15,23,42,0.05) !important;
+}
+html[data-theme="light"] fieldset h2,
+html[data-theme="light"] .inline-group h2 {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-bottom-color: rgba(15,23,42,0.08) !important;
+}
+html[data-theme="light"] label { color: #1e293b !important; }
+html[data-theme="light"] .form-row { border-bottom-color: rgba(15,23,42,0.06) !important; }
+html[data-theme="light"] input[type=text],
+html[data-theme="light"] input[type=password],
+html[data-theme="light"] input[type=email],
+html[data-theme="light"] input[type=url],
+html[data-theme="light"] input[type=number],
+html[data-theme="light"] input[type=date],
+html[data-theme="light"] select,
+html[data-theme="light"] textarea,
+html[data-theme="light"] #searchbar {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15,23,42,0.15) !important;
+}
+html[data-theme="light"] .rk-back-btn {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: rgba(15,23,42,0.12) !important;
+}
+html[data-theme="light"] .rk-back-btn:hover {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+html[data-theme="light"] .rk-delete-card {
+  background: #ffffff !important;
+  box-shadow: 0 12px 32px rgba(15,23,42,0.1) !important;
+}
+html[data-theme="light"] .rk-delete-title { color: #0f172a !important; }
+html[data-theme="light"] .rk-cascade-box { background: #f8fafc !important; }
